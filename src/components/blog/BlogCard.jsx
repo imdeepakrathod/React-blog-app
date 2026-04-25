@@ -26,13 +26,9 @@ const BlogCard = ({ post }) => {
   
   if (isLoading) {
     return (
-      <div className="card">
-        <div className="image-container" style={{ height: '200px' }}>
-          <div className="image-buffer">
-            <div className="loading-spinner"></div>
-          </div>
-        </div>
-        <div className="card-content">
+      <div className="bg-white dark:bg-[#252542] rounded-lg shadow-md overflow-hidden">
+        <div className="h-48 bg-gray-200 dark:bg-gray-700 animate-pulse" />
+        <div className="p-4 space-y-3">
           <ContentPlaceholder lines={1} type="title" />
           <ContentPlaceholder lines={3} />
         </div>
@@ -41,39 +37,42 @@ const BlogCard = ({ post }) => {
   }
   
   return (
-    <div className="card">
-      <Link to={`/post/${id}`}>
+    <article className="bg-white dark:bg-[#252542] rounded-lg shadow-md overflow-hidden flex flex-col h-full transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg">
+      <Link to={`/post/${id}`} className="block">
         <ImageWithLoader 
           src={imageUrl} 
           alt={title} 
-          className="card-image"
+          className="w-full h-48 object-cover"
         />
       </Link>
       
-      <div className="card-content" style={{ display: 'flex', flexDirection: 'column', height: 'calc(100% - 200px)' }}>
+      <div className="p-4 flex flex-col flex-grow">
         <CategoryList categories={categories} />
         
-        <h3>
-          <Link to={`/post/${id}`}>{title}</Link>
+        <h3 className="text-xl font-semibold text-gray-900 dark:text-white mt-2 mb-2">
+          <Link to={`/post/${id}`} className="hover:text-primary transition-colors">
+            {title}
+          </Link>
         </h3>
         
-        <div className="post-meta">
+        <div className="text-sm text-gray-500 dark:text-gray-400 mb-3">
           <span>{formattedDate}</span> • <span>By {author}</span>
         </div>
         
-        <p className="card-excerpt" style={{ flexGrow: 1, marginBottom: '15px' }}>{excerpt}</p>
+        <p className="text-gray-600 dark:text-gray-300 line-clamp-3 flex-grow mb-4">{excerpt}</p>
         
-        <div style={{ marginTop: 'auto' }}>
-          <Link to={`/post/${id}`} className="button">
-            Read More
-          </Link>
-        </div>
+        <Link
+          to={`/post/${id}`}
+          className="inline-block px-4 py-2 bg-primary text-white rounded-lg hover:bg-secondary transition-colors self-start"
+        >
+          Read More
+        </Link>
       </div>
       
-      <div className="card-footer">
+      <div className="px-4 py-3 border-t border-gray-100 dark:border-gray-700">
         <TagList tags={tags} />
       </div>
-    </div>
+    </article>
   );
 };
 

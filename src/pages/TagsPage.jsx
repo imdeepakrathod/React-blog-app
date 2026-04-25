@@ -21,47 +21,42 @@ const TagsPage = () => {
 
   return (
     <Layout>
-      <div className="container">
-        <h1>All Tags</h1>
-        <p>Browse our content by tag</p>
-        
-        <div className="tags-container" style={{ 
-          display: 'flex', 
-          flexWrap: 'wrap', 
-          gap: '1rem', 
-          margin: '2rem 0' 
-        }}>
+      <div className="container mx-auto px-4 max-w-7xl py-8">
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">All Tags</h1>
+        <p className="text-gray-600 dark:text-gray-400 mb-8">Browse our content by tag</p>
+
+        <div className="flex flex-wrap gap-3 mb-12">
           {tags.map(tag => (
-            <Link 
-              key={tag} 
-              to={`/tag/${tag}`} 
-              className="tag" 
-              style={{ 
-                fontSize: `${Math.max(1, Math.min(2, 1 + (tagCounts[tag] / 10)))}rem`,
-                padding: '0.5rem 1rem'
+            <Link
+              key={tag}
+              to={`/tag/${tag}`}
+              className="px-4 py-2 bg-gray-100 dark:bg-[#2d2d44] text-gray-700 dark:text-gray-300 rounded-full hover:bg-primary hover:text-white dark:hover:bg-primary transition-colors"
+              style={{
+                fontSize: `${Math.max(0.875, Math.min(1.25, 0.875 + (tagCounts[tag] / 20)))}rem`
               }}
             >
               {tag} ({tagCounts[tag]})
             </Link>
           ))}
         </div>
-        
-        <h2>Popular Tags</h2>
-        <div className="grid grid-3">
+
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Popular Tags</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {tags
             .sort((a, b) => tagCounts[b] - tagCounts[a])
             .slice(0, 6)
             .map(tag => (
-              <div key={tag} className="card">
-                <div className="card-content">
-                  <h3>{tag}</h3>
-                  <p>{tagCounts[tag]} {tagCounts[tag] === 1 ? 'post' : 'posts'}</p>
-                  <div className="card-footer">
-                    <Link to={`/tag/${tag}`} className="button">
-                      View Posts
-                    </Link>
-                  </div>
-                </div>
+              <div key={tag} className="bg-white dark:bg-[#252542] rounded-lg shadow-md p-6 flex flex-col">
+                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">{tag}</h3>
+                <p className="text-gray-600 dark:text-gray-400 mb-4 flex-grow">
+                  {tagCounts[tag]} {tagCounts[tag] === 1 ? 'post' : 'posts'}
+                </p>
+                <Link
+                  to={`/tag/${tag}`}
+                  className="inline-block px-4 py-2 bg-primary text-white rounded-lg hover:bg-secondary transition-colors text-center"
+                >
+                  View Posts
+                </Link>
               </div>
             ))
           }
@@ -71,4 +66,4 @@ const TagsPage = () => {
   );
 };
 
-export default TagsPage; 
+export default TagsPage;

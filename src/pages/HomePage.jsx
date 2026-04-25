@@ -34,56 +34,50 @@ const HomePage = () => {
   
   return (
     <Layout>
-      <div className="container">
-        <section className="section">
+      <div className="container mx-auto px-4 max-w-7xl">
+        <section className="py-8">
           <FeaturedPosts />
         </section>
-        
-        <section className="section">
-          <div className="grid grid-2" style={{ gridTemplateColumns: '1fr 300px', alignItems: 'start' }}>
+
+        <section className="py-8">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-8 items-start">
             <div>
-              <h2 className="mb-2">Recent Posts</h2>
-              
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Recent Posts</h2>
+
               {isLoading ? (
-                <div>
-                  <div className="grid grid-3">
-                    {[1, 2, 3, 4, 5, 6].map((index) => (
-                      <div className="card" key={index}>
-                        <div className="image-container" style={{ height: '200px' }}>
-                          <div className="image-buffer">
-                            <div className="loading-spinner"></div>
-                          </div>
-                        </div>
-                        <div className="card-content">
-                          <ContentPlaceholder lines={1} type="title" />
-                          <ContentPlaceholder lines={3} />
-                        </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                  {[1, 2, 3, 4, 5, 6].map((index) => (
+                    <div className="bg-white dark:bg-[#252542] rounded-lg shadow-md overflow-hidden" key={index}>
+                      <div className="h-48 bg-gray-200 dark:bg-gray-700 animate-pulse" />
+                      <div className="p-4 space-y-3">
+                        <ContentPlaceholder lines={1} type="title" />
+                        <ContentPlaceholder lines={3} />
                       </div>
-                    ))}
-                  </div>
+                    </div>
+                  ))}
                 </div>
               ) : (
                 <BlogGrid posts={recentPosts} />
               )}
             </div>
-            
-            <div className="sidebar">
-              <div className="card p-1 mb-2">
-                <h3>Search</h3>
+
+            <aside className="space-y-6">
+              <div className="bg-white dark:bg-[#252542] rounded-lg shadow-md p-4">
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Search</h3>
                 <SearchBar />
               </div>
-              
-              <div className="card p-1 mb-2">
-                <h3>Categories</h3>
-                <div className="mt-1">
+
+              <div className="bg-white dark:bg-[#252542] rounded-lg shadow-md p-4">
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Categories</h3>
+                <div className="flex flex-wrap gap-2">
                   {isLoading ? (
                     <ContentPlaceholder lines={5} />
                   ) : (
                     categories.map((category, index) => (
-                      <Link 
-                        key={index} 
-                        to={`/category/${encodeURIComponent(category)}`} 
-                        className="category"
+                      <Link
+                        key={index}
+                        to={`/category/${encodeURIComponent(category)}`}
+                        className="px-3 py-1 bg-gray-100 dark:bg-[#2d2d44] text-gray-700 dark:text-gray-300 rounded-full text-sm hover:bg-primary hover:text-white dark:hover:bg-primary transition-colors"
                       >
                         {category}
                       </Link>
@@ -91,18 +85,18 @@ const HomePage = () => {
                   )}
                 </div>
               </div>
-              
-              <div className="card p-1">
-                <h3>Tags</h3>
-                <div className="mt-1">
+
+              <div className="bg-white dark:bg-[#252542] rounded-lg shadow-md p-4">
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Tags</h3>
+                <div className="flex flex-wrap gap-2">
                   {isLoading ? (
                     <ContentPlaceholder lines={8} />
                   ) : (
                     tags.map((tag, index) => (
-                      <Link 
-                        key={index} 
-                        to={`/tag/${encodeURIComponent(tag)}`} 
-                        className="tag"
+                      <Link
+                        key={index}
+                        to={`/tag/${encodeURIComponent(tag)}`}
+                        className="px-3 py-1 bg-gray-100 dark:bg-[#2d2d44] text-gray-700 dark:text-gray-300 rounded-full text-sm hover:bg-primary hover:text-white dark:hover:bg-primary transition-colors"
                       >
                         #{tag}
                       </Link>
@@ -110,7 +104,7 @@ const HomePage = () => {
                   )}
                 </div>
               </div>
-            </div>
+            </aside>
           </div>
         </section>
       </div>
@@ -118,4 +112,4 @@ const HomePage = () => {
   );
 };
 
-export default HomePage; 
+export default HomePage;

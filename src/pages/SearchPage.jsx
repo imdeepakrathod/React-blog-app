@@ -26,23 +26,25 @@ const SearchPage = () => {
   
   return (
     <Layout>
-      <div className="container section">
-        <h1 className="mb-2">Search Results</h1>
+      <div className="container mx-auto px-4 max-w-7xl py-8">
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">Search Results</h1>
         
-        <div className="search-container mb-2">
-          <SearchBar placeholder="Refine your search..." className="mb-1" />
+        <div className="max-w-2xl mb-8">
+          <SearchBar placeholder="Refine your search..." className="mb-3" />
           
           {query && (
-            <p>Showing results for: <strong>{query}</strong></p>
+            <p className="text-gray-600 dark:text-gray-400">
+              Showing results for: <span className="font-semibold text-gray-900 dark:text-white">{query}</span>
+            </p>
           )}
         </div>
         
         {results.length > 0 ? (
           <BlogGrid posts={results} />
         ) : (
-          <div className="text-center p-2">
-            <h3>No results found</h3>
-            <p>Try a different search term or check your spelling.</p>
+          <div className="text-center py-12">
+            <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">No results found</h3>
+            <p className="text-gray-600 dark:text-gray-400">Try a different search term or check your spelling.</p>
           </div>
         )}
       </div>
