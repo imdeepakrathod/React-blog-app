@@ -6,57 +6,57 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
   
   return (
-    <footer className="footer">
-      <div className="container">
-        <div className="footer-content">
-          <div className="footer-section">
-            <h3>React Blog</h3>
-            <p>A modern blog built with React and JavaScript, featuring the latest articles on web development, design, and programming.</p>
+    <footer className="bg-white dark:bg-[#252542] border-t border-gray-200 dark:border-gray-700 py-8 mt-8">
+      <div className="container mx-auto px-4 max-w-7xl">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+          <div>
+            <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-3">React Blog</h3>
+            <p className="text-gray-600 dark:text-gray-400">A modern blog built with React and Tailwind CSS, featuring the latest articles on web development, design, and programming.</p>
           </div>
-          
-          <div className="footer-section">
-            <h3>Quick Links</h3>
-            <ul className="footer-links">
-              <li className="footer-link">
-                <Link to="/">Home</Link>
+
+          <div>
+            <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-3">Quick Links</h3>
+            <ul className="space-y-2">
+              <li>
+                <Link to="/" className="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors">Home</Link>
               </li>
-              <li className="footer-link">
-                <Link to="/categories">Categories</Link>
+              <li>
+                <Link to="/categories" className="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors">Categories</Link>
               </li>
-              <li className="footer-link">
-                <Link to="/tags">Tags</Link>
+              <li>
+                <Link to="/tags" className="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors">Tags</Link>
               </li>
-              <li className="footer-link">
-                <Link to="/about">About</Link>
+              <li>
+                <Link to="/about" className="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors">About</Link>
               </li>
             </ul>
           </div>
-          
-          <div className="footer-section">
-            <h3>Follow Us</h3>
-            <div className="social-links">
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" style={{ marginRight: '1rem' }}>
+
+          <div>
+            <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-3">Follow Us</h3>
+            <div className="flex gap-4">
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors">
                 <FacebookIcon />
               </a>
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" style={{ marginRight: '1rem' }}>
+              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors">
                 <TwitterIcon />
               </a>
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" style={{ marginRight: '1rem' }}>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors">
                 <InstagramIcon />
               </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors">
                 <LinkedinIcon />
               </a>
             </div>
           </div>
         </div>
-        
-        <div className="text-center mt-2">
-          <p>&copy; {currentYear} React Blog. All rights reserved.</p>
+
+        <div className="text-center pt-8 border-t border-gray-200 dark:border-gray-700">
+          <p className="text-gray-600 dark:text-gray-400">&copy; {currentYear} React Blog. All rights reserved.</p>
         </div>
       </div>
     </footer>
   );
 };
 
-export default Footer; 
+export default Footer;

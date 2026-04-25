@@ -21,22 +21,23 @@ const CategoriesPage = () => {
 
   return (
     <Layout>
-      <div className="container">
-        <h1>All Categories</h1>
-        <p>Browse our content by category</p>
-        
-        <div className="grid grid-2">
+      <div className="container mx-auto px-4 max-w-7xl py-8">
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">All Categories</h1>
+        <p className="text-gray-600 dark:text-gray-400 mb-8">Browse our content by category</p>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {categories.map(category => (
-            <div key={category} className="card">
-              <div className="card-content">
-                <h2>{category}</h2>
-                <p>{categoryCounts[category]} {categoryCounts[category] === 1 ? 'post' : 'posts'}</p>
-                <div className="card-footer">
-                  <Link to={`/category/${category}`} className="button">
-                    View Posts
-                  </Link>
-                </div>
-              </div>
+            <div key={category} className="bg-white dark:bg-[#252542] rounded-lg shadow-md p-6 flex flex-col">
+              <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">{category}</h2>
+              <p className="text-gray-600 dark:text-gray-400 mb-4 flex-grow">
+                {categoryCounts[category]} {categoryCounts[category] === 1 ? 'post' : 'posts'}
+              </p>
+              <Link
+                to={`/category/${category}`}
+                className="inline-block px-4 py-2 bg-primary text-white rounded-lg hover:bg-secondary transition-colors text-center"
+              >
+                View Posts
+              </Link>
             </div>
           ))}
         </div>
@@ -45,4 +46,4 @@ const CategoriesPage = () => {
   );
 };
 
-export default CategoriesPage; 
+export default CategoriesPage;

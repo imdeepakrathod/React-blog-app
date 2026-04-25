@@ -45,19 +45,15 @@ const SinglePostPage = () => {
   if (isLoading) {
     return (
       <Layout>
-        <div className="container">
-          <article className="section">
+        <div className="container mx-auto px-4 max-w-7xl py-8">
+          <article className="max-w-4xl mx-auto">
             <ContentPlaceholder lines={1} type="title" />
-            <div className="post-meta" style={{ margin: '10px 0 20px' }}>
+            <div className="my-5">
               <ContentPlaceholder lines={1} type="text" />
             </div>
-            
-            <div className="image-container" style={{ height: '400px', marginBottom: '20px' }}>
-              <div className="image-buffer">
-                <div className="loading-spinner"></div>
-              </div>
-            </div>
-            
+
+            <div className="h-96 bg-gray-200 dark:bg-gray-700 rounded-lg animate-pulse mb-5" />
+
             <ContentPlaceholder lines={10} type="text" />
           </article>
         </div>
@@ -69,10 +65,13 @@ const SinglePostPage = () => {
   if (!post) {
     return (
       <Layout>
-        <div className="container section text-center">
-          <h2>Post not found</h2>
-          <p>The post you're looking for doesn't exist or has been removed.</p>
-          <button onClick={() => navigate('/')} className="mt-2">
+        <div className="container mx-auto px-4 max-w-7xl py-16 text-center">
+          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">Post not found</h2>
+          <p className="text-gray-600 dark:text-gray-400 mb-6">The post you're looking for doesn't exist or has been removed.</p>
+          <button
+            onClick={() => navigate('/')}
+            className="px-6 py-2 bg-primary text-white rounded-lg hover:bg-secondary transition-colors"
+          >
             Return to Home
           </button>
         </div>
@@ -89,47 +88,47 @@ const SinglePostPage = () => {
   
   return (
     <Layout>
-      <div className="container">
-        <article className="section">
-          <div className="mb-2">
+      <div className="container mx-auto px-4 max-w-7xl py-8">
+        <article className="max-w-4xl mx-auto mb-12">
+          <div className="mb-6">
             <CategoryList categories={post.categories} />
-            <h1>{post.title}</h1>
-            <div className="post-meta">
+            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mt-3 mb-3">{post.title}</h1>
+            <div className="text-sm text-gray-500 dark:text-gray-400">
               <span>{formattedDate}</span> • <span>By {post.author}</span>
             </div>
           </div>
-          
-          <div className="post-header-image mb-2">
-            <ImageWithLoader 
-              src={post.imageUrl} 
-              alt={post.title} 
-              style={{ width: '100%', maxHeight: '500px', objectFit: 'cover', borderRadius: '8px' }}
+
+          <div className="mb-6">
+            <ImageWithLoader
+              src={post.imageUrl}
+              alt={post.title}
+              className="w-full max-h-[500px] object-cover rounded-lg"
             />
           </div>
-          
-          <div 
-            className="post-content mb-2"
+
+          <div
+            className="post-content text-gray-700 dark:text-gray-300 leading-relaxed mb-6"
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
-          
-          <div className="post-footer">
+
+          <div className="border-t border-gray-200 dark:border-gray-700 pt-6">
             <TagList tags={post.tags} />
           </div>
         </article>
-        
+
         {relatedPosts.length > 0 && (
-          <div className="section">
-            <h2 className="mb-2">Related Posts</h2>
-            <div className="grid grid-3">
+          <section className="py-8">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Related Posts</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {relatedPosts.map(relatedPost => (
                 <BlogCard key={relatedPost.id} post={relatedPost} />
               ))}
             </div>
-          </div>
+          </section>
         )}
       </div>
     </Layout>
   );
 };
 
-export default SinglePostPage; 
+export default SinglePostPage;
